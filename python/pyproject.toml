@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rends-agent-sdk"
+version = "1.0.0"
+description = "Runtime interception SDK for AI agent governance"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Rends AI", email = "hello@rends.ai"}]
+keywords = ["ai", "agent", "governance", "compliance", "langchain", "crewai", "autogen"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+
+dependencies = [
+    "httpx>=0.25.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2.0"]
+crewai = ["crewai>=0.28.0"]
+autogen = ["pyautogen>=0.2.0"]
+all = ["langchain-core>=0.2.0", "crewai>=0.28.0", "pyautogen>=0.2.0"]
+
+[project.urls]
+Homepage = "https://agentcompliant.ai/docs/sdk"
+Repository = "https://github.com/eishops23/agentcompliant"
+
+[tool.setuptools.packages.find]
+include = ["rends_sdk*"]

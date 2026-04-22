@@ -1,0 +1,63 @@
+{
+  "name": "@rends/agent-sdk",
+  "version": "1.0.0",
+  "description": "Runtime interception SDK for AI agent governance — wraps agent tool calls with synchronous policy enforcement",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./adapters/langchain": {
+      "types": "./dist/adapters/langchain.d.ts",
+      "import": "./dist/adapters/langchain.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "governance",
+    "compliance",
+    "sdk",
+    "langchain",
+    "rends"
+  ],
+  "author": "Rends AI <hello@rends.ai>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eishops23/agentcompliant.git",
+    "directory": "packages/agent-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/eishops23/agentcompliant/issues"
+  },
+  "homepage": "https://github.com/eishops23/agentcompliant#readme",
+  "devDependencies": {
+    "@types/node": "^25.6.0"
+  }
+}
